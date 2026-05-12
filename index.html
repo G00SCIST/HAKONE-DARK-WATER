@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070706">
+<title>HAKONE DARK WATER · 箱根暗水</title>
+<meta name="description" content="Hakone Caldera Traverse — Myōjingatake · Kintokiyama · Tenzan Onsen. 12.1 km ridge walk through volcanic mountains to dark healing waters.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   HAKONE DARK WATER · 箱根暗水
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  --void: #040403;
+  --bg: #070706;
+  --bg-2: #0c0b09;
+  --bg-3: #12110e;
+  --surface: #1a1815;
+  --surface-2: #22201c;
+  --surface-3: #2c2924;
+
+  --ink: #e6e0d4;
+  --ink-2: #b5ae9f;
+  --ink-3: #7a756b;
+  --ink-4: #4a4640;
+  --ink-5: #2e2b27;
+
+  --gold: #c8a46c;
+  --gold-dim: #9a7c50;
+  --gold-deep: #6a5535;
+  --gold-glow: 0 0 40px rgba(200, 164, 108, 0.25);
+
+  --teal: #6aaba5;
+  --teal-dim: #4a8580;
+  --teal-deep: #2a4a48;
+  --teal-glow: 0 0 40px rgba(106, 171, 165, 0.2);
+
+  --moss: #6a8a5c;
+  --warm: #3a2a1a;
+
+  --f-display: 'Cormorant Garamond', 'Georgia', serif;
+  --f-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --f-jp: 'Noto Serif JP', serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-out: cubic-bezier(0, 0.55, 0.45, 1);
+
+  --pad: clamp(20px, 5vw, 80px);
+  --max-w: 1200px;
+  --nav-h: 64px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--f-body);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+body.no-scroll { overflow: hidden; }
+
+::selection { background: var(--gold); color: var(--void); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 3px; }
+
+img, video, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+/* ═══════════════════════════════════════════════════
+   AMBIENT — grain + mist layers
+   ═══════════════════════════════════════════════════ */
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mist {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.mist-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: mistDrift 20s ease-in-out infinite alternate;
+}
+.mist-layer:nth-child(1) {
+  background: radial-gradient(ellipse 80% 50% at 20% 80%, rgba(106, 171, 165, 0.04), transparent);
+  animation-delay: 0s;
+}
+.mist-layer:nth-child(2) {
+  background: radial-gradient(ellipse 60% 40% at 80% 20%, rgba(200, 164, 108, 0.03), transparent);
+  animation-delay: -7s;
+}
+.mist-layer:nth-child(3) {
+  background: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(106, 171, 165, 0.03), transparent);
+  animation-delay: -14s;
+}
+@keyframes mistDrift {
+  0% { opacity: 0; transform: translateX(-2%) translateY(1%); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(2%) translateY(-1%); }
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLL PROGRESS
+   ═══════════════════════════════════════════════════ */
+
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  z-index: 200;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+/* ═══════════════════════════════════════════════════
+   INTRO
+   ═══════════════════════════════════════════════════ */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+}
+.intro.out {
+  animation: introOut 1.2s var(--ease) forwards;
+}
+@keyframes introOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+
+.intro-kanji {
+  font-family: var(--f-jp);
+  font-weight: 700;
+  font-size: clamp(3rem, 10vw, 8rem);
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  opacity: 0;
+  filter: blur(20px);
+  animation: introKanjiIn 1.8s 0.3s var(--ease) forwards;
+}
+@keyframes introKanjiIn {
+  0% { opacity: 0; filter: blur(20px); transform: scale(1.1); }
+  60% { opacity: 1; filter: blur(0); transform: scale(1); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+.intro-line {
+  width: 60px;
+  height: 1px;
+  background: var(--gold-dim);
+  opacity: 0;
+  animation: introLineIn 0.8s 1.2s var(--ease) forwards;
+}
+@keyframes introLineIn {
+  0% { opacity: 0; width: 0; }
+  100% { opacity: 0.6; width: 60px; }
+}
+
+.intro-sub {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: introSubIn 0.6s 1.6s var(--ease) forwards;
+}
+@keyframes introSubIn { to { opacity: 1; } }
+
+/* ═══════════════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════════════ */
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: navIn 0.6s 3.2s var(--ease) forwards;
+}
+@keyframes navIn { to { opacity: 1; transform: translateY(0); } }
+
+.nav.scrolled {
+  background: rgba(7, 7, 6, 0.85);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow: 0 1px 0 rgba(200, 164, 108, 0.08);
+}
+
+.nav-logo {
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.nav-logo .jp {
+  font-family: var(--f-jp);
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 4px;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-lang {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-4);
+  display: flex;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--ink-5);
+  transition: border-color 0.3s;
+}
+.nav-lang:hover { border-color: var(--ink-4); }
+.nav-lang .l { padding: 2px 5px; transition: color 0.3s; }
+.nav-lang .l.on { color: var(--gold); }
+.nav-lang .sep { opacity: 0.3; }
+
+.burger {
+  display: none;
+  width: 40px; height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink-5);
+  flex-direction: column;
+  gap: 5px;
+}
+.burger span {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: var(--ink-2);
+  transition: transform 0.3s, opacity 0.3s;
+}
+.burger.open span:nth-child(1) { transform: translateY(3px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-3px) rotate(-45deg); }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════ */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.hero-media video, .hero-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg,
+      rgba(4,4,3, 0.4) 0%,
+      rgba(4,4,3, 0.2) 30%,
+      rgba(4,4,3, 0.5) 70%,
+      rgba(7,7,6, 1) 100%
+    ),
+    radial-gradient(ellipse at center, transparent 40%, rgba(4,4,3, 0.5) 100%);
+}
+
+.hero-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(42, 74, 72, 0.4), transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(106, 85, 53, 0.2), transparent 50%),
+    linear-gradient(180deg, #080808 0%, #0a0d0c 40%, #0c0a08 100%);
+  transition: opacity 0.8s;
+}
+.hero-media.has-video .hero-fallback { opacity: 0; }
+
+.hero-water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(106, 171, 165, 0.015) 3px,
+      rgba(106, 171, 165, 0.015) 4px
+    );
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+  animation: waterShimmer 8s ease-in-out infinite alternate;
+}
+@keyframes waterShimmer {
+  0% { opacity: 0.3; transform: translateY(0); }
+  100% { opacity: 0.6; transform: translateY(-4px); }
+}
+
+.hero-content {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: center;
+  width: min(900px, 90vw);
+}
+
+.hero-tag {
+  font-family: var(--f-mono);
+  font-size: clamp(0.6rem, 1.2vw, 0.72rem);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 28px;
+  opacity: 0;
+}
+
+.hero-title {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.hero-title .line { display: block; overflow: hidden; }
+.hero-title .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.hero-title .line-2 {
+  font-weight: 600;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold);
+  filter: drop-shadow(var(--gold-glow));
+}
+
+.hero-jp {
+  font-family: var(--f-jp);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin-bottom: 36px;
+  opacity: 0;
+  text-shadow: var(--gold-glow);
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 40px);
+  flex-wrap: wrap;
+  opacity: 0;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.hero-stat-v {
+  font-family: var(--f-mono);
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.1em;
+}
+.hero-stat-l {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.hero-stat + .hero-stat::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+}
+.hero-stat { position: relative; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+}
+.hero-scroll-text {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-5);
+}
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(180deg, transparent, var(--gold));
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0% { top: -50%; }
+  100% { top: 150%; }
+}
+
+.hero-controls {
+  position: absolute;
+  bottom: 32px;
+  right: var(--pad);
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+}
+.hc-btn {
+  width: 38px; height: 38px;
+  border: 1px solid var(--ink-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 7, 6, 0.5);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, background 0.3s;
+}
+.hc-btn:hover {
+  border-color: var(--gold-dim);
+  background: rgba(200, 164, 108, 0.08);
+}
+.hc-btn svg { width: 14px; height: 14px; fill: var(--ink-2); stroke: var(--ink-2); stroke-width: 1.5; }
+.hc-btn svg path { fill: none; stroke: inherit; }
+#btnPlay .i1 path, #btnPlay .i2 path { fill: var(--ink-2); stroke: none; }
+#btnMute .i1 path, #btnMute .i2 path { fill: none; stroke: var(--ink-2); }
+.hc-btn .i2 { display: none; }
+.hc-btn.on .i1 { display: none; }
+.hc-btn.on .i2 { display: block; }
+
+/* ═══════════════════════════════════════════════════
+   GOLDEN PARTICLES
+   ═══════════════════════════════════════════════════ */
+
+.gold-particles {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   OVERVIEW STATS
+   ═══════════════════════════════════════════════════ */
+
+.overview {
+  position: relative;
+  z-index: 10;
+  padding: clamp(40px, 8vh, 80px) var(--pad);
+  border-top: 1px solid var(--ink-5);
+  border-bottom: 1px solid var(--ink-5);
+  background: var(--bg-2);
+}
+
+.overview-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ov-item {
+  text-align: center;
+  padding: 20px 0;
+}
+.ov-val {
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.ov-val .unit {
+  font-size: 0.45em;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
+  margin-left: 2px;
+}
+.ov-label {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.ov-item + .ov-item {
+  border-left: 1px solid var(--ink-5);
+}
+
+/* ═══════════════════════════════════════════════════
+   TRAIL SECTION
+   ═══════════════════════════════════════════════════ */
+
+.trail {
+  position: relative;
+  z-index: 10;
+  padding: clamp(60px, 10vh, 120px) 0;
+}
+
+.trail-header {
+  text-align: center;
+  padding: 0 var(--pad);
+  margin-bottom: clamp(60px, 10vh, 100px);
+}
+.trail-header-tag {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--teal-dim);
+  margin-bottom: 16px;
+}
+.trail-header h2 {
+  font-family: var(--f-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.trail-header h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── TRAIL CARDS ─────────────────────────────────── */
+
+.trail-card {
+  padding: clamp(40px, 6vh, 80px) var(--pad);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.trail-card-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.trail-card:nth-child(even) .trail-card-inner {
+  direction: rtl;
+}
+.trail-card:nth-child(even) .trail-card-inner > * {
+  direction: ltr;
+}
+
+.tc-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--ink-5);
+  background: var(--surface);
+}
+.tc-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 6s ease-out;
+}
+.tc-media:hover img { transform: scale(1.05); }
+
+.tc-media-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.tc-media.has-img .tc-media-fallback { display: none; }
+
+.tc-badges {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+.tc-badge {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  padding: 5px 10px;
+  background: rgba(7, 7, 6, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--ink-5);
+  color: var(--ink-2);
+}
+.tc-badge.accent { color: var(--gold); border-color: var(--gold-deep); }
+
+.tc-info {}
+
+.tc-num {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--teal-dim);
+  margin-bottom: 12px;
+}
+
+.tc-jp {
+  font-family: var(--f-jp);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.tc-name {
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.tc-desc {
+  font-family: var(--f-body);
+  font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+
+.tc-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.tc-meta-item {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tc-meta-item strong {
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 0.72rem;
+}
+
+/* ── TRAIL SEGMENTS (waypoints between cards) ──── */
+
+.trail-segment {
+  padding: clamp(30px, 5vh, 60px) var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.trail-segment::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, var(--ink-5) 15%, var(--ink-5) 85%, transparent 100%);
+  transform: translateX(-0.5px);
+}
+
+.trail-wp {
+  position: relative;
+  padding: 14px 0;
+  text-align: center;
+  z-index: 1;
+}
+.trail-wp::before {
+  content: '';
+  display: block;
+  width: 7px; height: 7px;
+  border: 1px solid var(--ink-4);
+  border-radius: 50%;
+  background: var(--bg);
+  margin: 0 auto 10px auto;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.trail-wp.is-in::before {
+  border-color: var(--gold-dim);
+  background: var(--gold-dim);
+  box-shadow: 0 0 12px rgba(200, 164, 108, 0.3);
+}
+
+.trail-wp-name {
+  font-family: var(--f-jp);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  margin-bottom: 2px;
+}
+.trail-wp-detail {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-4);
+}
+
+/* ═══════════════════════════════════════════════════
+   KINTARO LEGEND — special interlude
+   ═══════════════════════════════════════════════════ */
+
+.legend {
+  position: relative;
+  padding: clamp(80px, 12vh, 160px) var(--pad);
+  text-align: center;
+  overflow: hidden;
+}
+
+.legend::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(200, 164, 108, 0.06), transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, rgba(60, 42, 26, 0.08) 50%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.legend-watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--f-jp);
+  font-weight: 900;
+  font-size: clamp(10rem, 30vw, 28rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200, 164, 108, 0.05);
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.legend-inner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.legend-tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 24px;
+}
+
+.legend-title {
+  font-family: var(--f-jp);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+  text-shadow: var(--gold-glow);
+}
+
+.legend-subtitle {
+  font-family: var(--f-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-3);
+  margin-bottom: 40px;
+}
+
+.legend-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-dim);
+  margin: 0 auto 40px auto;
+}
+
+.legend-text {
+  font-family: var(--f-body);
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.9;
+  color: var(--ink-2);
+  text-align: left;
+}
+.legend-text p {
+  margin-bottom: 24px;
+}
+.legend-text p:last-child { margin-bottom: 0; }
+
+.legend-image {
+  max-width: 480px;
+  margin: 48px auto 0 auto;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--gold-deep);
+  background: var(--surface);
+  overflow: hidden;
+  position: relative;
+}
+.legend-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.legend-image-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-4);
+  text-transform: uppercase;
+}
+.legend-image.has-img .legend-image-fallback { display: none; }
+
+/* ═══════════════════════════════════════════════════
+   ONSEN FINALE — warm atmospheric section
+   ═══════════════════════════════════════════════════ */
+
+.onsen {
+  position: relative;
+  padding: clamp(80px, 12vh, 160px) var(--pad);
+  overflow: hidden;
+}
+
+.onsen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(200, 164, 108, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 30% 50%, rgba(106, 85, 53, 0.06), transparent),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 50%, rgba(12, 10, 8, 1) 100%);
+  pointer-events: none;
+}
+
+.onsen-inner {
+  position: relative;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.onsen-header {
+  text-align: center;
+  margin-bottom: clamp(48px, 8vh, 80px);
+}
+
+.onsen-tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 16px;
+}
+.onsen-title {
+  font-family: var(--f-jp);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-shadow: var(--gold-glow);
+}
+.onsen-subtitle {
+  font-family: var(--f-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-3);
+  margin-top: 8px;
+}
+
+.onsen-scene {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.onsen-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--gold-deep);
+  background: var(--surface);
+}
+.onsen-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.onsen-media-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 40% 60%, rgba(200, 164, 108, 0.1), transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(106, 85, 53, 0.08), transparent 40%),
+    var(--surface);
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-4);
+  text-transform: uppercase;
+}
+.onsen-media.has-img .onsen-media-fallback { display: none; }
+
+.onsen-steam-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.onsen-seal {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 48px; height: 48px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-jp);
+  font-size: 1.2rem;
+  color: var(--gold);
+  background: rgba(7, 7, 6, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 3;
+}
+
+.onsen-info {}
+.onsen-jp {
+  font-family: var(--f-jp);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.onsen-name {
+  font-family: var(--f-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-2);
+  margin-bottom: 20px;
+}
+.onsen-desc {
+  font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-bottom: 28px;
+}
+.onsen-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.onsen-meta-item {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.onsen-meta-item strong {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════════════
+   TECH DATA
+   ═══════════════════════════════════════════════════ */
+
+.tech {
+  position: relative;
+  z-index: 10;
+  padding: clamp(60px, 10vh, 120px) var(--pad);
+  border-top: 1px solid var(--ink-5);
+}
+
+.tech-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.tech-header {
+  text-align: center;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+.tech-tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 12px;
+}
+.tech-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--ink-5);
+  border: 1px solid var(--ink-5);
+}
+.tech-cell {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tech-cell-label {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.tech-cell-val {
+  font-family: var(--f-display);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.tech-cell-val .jp {
+  font-family: var(--f-jp);
+  font-size: 0.85em;
+}
+
+/* ═══════════════════════════════════════════════════
+   LOGISTICS — meeting & transport
+   ═══════════════════════════════════════════════════ */
+
+.logistics {
+  position: relative;
+  z-index: 10;
+  padding: clamp(60px, 10vh, 120px) var(--pad);
+}
+.logistics-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.logistics-header {
+  text-align: center;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+.logistics-tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--teal-dim);
+  margin-bottom: 12px;
+}
+.logistics-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: var(--ink);
+}
+.logistics-title em { font-style: italic; color: var(--gold); }
+
+.log-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.log-steps::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, var(--ink-5) 10%, var(--ink-5) 90%, transparent 100%);
+}
+
+.log-step {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 20px 0;
+  position: relative;
+}
+.log-step-dot {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--teal);
+  border: 1px solid var(--ink-5);
+  background: var(--bg);
+  position: relative;
+  z-index: 1;
+}
+.log-step-dot.accent { color: var(--gold); border-color: var(--gold-deep); }
+
+.log-step-info {}
+.log-step-title {
+  font-family: var(--f-body);
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.log-step-title .jp {
+  font-family: var(--f-jp);
+  font-size: 0.85em;
+  color: var(--ink-2);
+}
+.log-step-desc {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.log-step-price {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.log-step-price.free { color: var(--moss); }
+
+.log-note {
+  max-width: 700px;
+  margin: 32px auto 0;
+  padding: 20px 24px;
+  border: 1px solid var(--ink-5);
+  background: var(--bg-2);
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  line-height: 1.7;
+}
+.log-note strong { color: var(--ink-2); font-weight: 500; }
+
+/* ═══════════════════════════════════════════════════
+   GEAR — what to bring
+   ═══════════════════════════════════════════════════ */
+
+.gear {
+  position: relative;
+  z-index: 10;
+  padding: clamp(60px, 10vh, 120px) var(--pad);
+  border-top: 1px solid var(--ink-5);
+}
+.gear-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.gear-header {
+  text-align: center;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+.gear-tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 12px;
+}
+.gear-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--ink-5);
+  border: 1px solid var(--ink-5);
+}
+.gear-item {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--bg);
+}
+.gear-item-label {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal-dim);
+  margin-bottom: 8px;
+}
+.gear-item-name {
+  font-family: var(--f-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.gear-item-desc {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.gear-item-desc em { color: var(--ink-2); font-style: italic; }
+
+/* ═══════════════════════════════════════════════════
+   BUDGET
+   ═══════════════════════════════════════════════════ */
+
+.budget {
+  position: relative;
+  z-index: 10;
+  padding: clamp(60px, 10vh, 120px) var(--pad);
+  border-top: 1px solid var(--ink-5);
+}
+.budget-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.budget-header {
+  text-align: center;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+.budget-tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 12px;
+}
+.budget-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.budget-group {
+  margin-bottom: 32px;
+}
+.budget-group-label {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--teal-dim);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink-5);
+  margin-bottom: 0;
+}
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(46, 43, 39, 0.5);
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+.budget-row .val {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.budget-row .val.free { color: var(--moss); }
+.budget-row .val.opt { color: var(--ink-3); }
+.budget-row .label-sub {
+  font-size: 0.75rem;
+  color: var(--ink-4);
+}
+
+.budget-total {
+  margin-top: 40px;
+  padding: 24px;
+  border: 1px solid var(--gold-deep);
+  background: rgba(200, 164, 108, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.budget-total-label {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.budget-total-val {
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.budget-total-val .y {
+  font-size: 0.55em;
+  color: var(--gold-dim);
+  margin-left: 2px;
+}
+
+.budget-note {
+  margin-top: 20px;
+  font-size: 0.78rem;
+  color: var(--ink-4);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════ */
+
+.footer {
+  padding: clamp(40px, 6vh, 64px) var(--pad);
+  text-align: center;
+  border-top: 1px solid var(--ink-5);
+  background: var(--void);
+}
+.footer-brand {
+  font-family: var(--f-display);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.footer-brand .jp {
+  font-family: var(--f-jp);
+  color: var(--gold-dim);
+  letter-spacing: 0.15em;
+}
+
+/* ═══════════════════════════════════════════════════
+   GLOBAL ANIMATION CLASSES
+   ═══════════════════════════════════════════════════ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal-left.is-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal-right.is-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 7, 6, 0.96);
+    backdrop-filter: blur(20px);
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    z-index: 99;
+  }
+  .nav-links.open a {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .burger { display: flex; }
+  .nav-lang { display: none; }
+
+  .overview-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ov-item:nth-child(3) { border-left: none; }
+
+  .trail-card-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .trail-card:nth-child(even) .trail-card-inner {
+    direction: ltr;
+  }
+  .tc-media { aspect-ratio: 16 / 10; }
+  .tc-desc { max-width: none; }
+
+  .onsen-scene {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-controls { display: flex; bottom: 16px; right: 16px; }
+  .hc-btn { width: 34px; height: 34px; }
+  .hero-stat + .hero-stat::before { display: none; }
+
+  .log-step {
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+  }
+  .log-step-dot { width: 40px; height: 40px; font-size: 0.6rem; }
+  .log-step-price {
+    grid-column: 2;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .ov-item { padding: 16px 8px; }
+  .ov-item + .ov-item { border-left: 1px solid var(--ink-5); }
+  .ov-item:nth-child(3) { border-left: none; border-top: 1px solid var(--ink-5); }
+  .ov-item:nth-child(4) { border-top: 1px solid var(--ink-5); }
+
+  .tc-meta { gap: 14px; }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 14vw, 4.5rem);
+  }
+}
+</style>
+</head>
+<body class="no-scroll">
+
+<canvas class="gold-particles" id="goldCanvas"></canvas>
+
+<!-- ═══════════════════════════════════════════════════
+     INTRO
+     ═══════════════════════════════════════════════════ -->
+<div class="intro" id="intro">
+  <div class="intro-kanji">箱根暗水</div>
+  <div class="intro-line"></div>
+  <div class="intro-sub">Hakone Dark Water</div>
+</div>
+
+<!-- AMBIENT MIST -->
+<div class="mist">
+  <div class="mist-layer"></div>
+  <div class="mist-layer"></div>
+  <div class="mist-layer"></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">Hakone <span class="jp">暗水</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#logistics" data-ru="Сбор" data-en="Meeting">Сбор</a></li>
+    <li><a href="#trail" data-ru="Маршрут" data-en="Trail">Маршрут</a></li>
+    <li><a href="#legend" data-ru="Легенда" data-en="Legend">Легенда</a></li>
+    <li><a href="#onsen">Onsen</a></li>
+    <li><a href="#budget" data-ru="Бюджет" data-en="Budget">Бюджет</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="nav-lang" id="langToggle" aria-label="Language">
+      <span class="l on" data-lang="ru">RU</span>
+      <span class="sep">/</span>
+      <span class="l" data-lang="en">EN</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero-media" id="heroMedia">
+    <div class="hero-fallback"></div>
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata">
+      <source src="video-hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-water"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag" id="heroTag"
+         data-ru="Траверс кальдеры Хаконе"
+         data-en="Hakone Caldera Traverse">Траверс кальдеры Хаконе</div>
+    <h1 class="hero-title" id="heroTitle">
+      <span class="line"><span class="word">Hakone</span></span>
+      <span class="line line-2"><span class="word">Dark Water</span></span>
+    </h1>
+    <div class="hero-jp" id="heroJp">箱根暗水</div>
+    <div class="hero-stats" id="heroStats">
+      <div class="hero-stat">
+        <div class="hero-stat-v">12.1 <span style="font-size:0.7em;color:var(--ink-3)">KM</span></div>
+        <div class="hero-stat-l">Distance</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-v">1279 <span style="font-size:0.7em;color:var(--ink-3)">M</span></div>
+        <div class="hero-stat-l">Elevation</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-v">6-6.5 <span style="font-size:0.7em;color:var(--ink-3)">H</span></div>
+        <div class="hero-stat-l">On Trail</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-v">1212 <span style="font-size:0.7em;color:var(--ink-3)">M</span></div>
+        <div class="hero-stat-l">Peak</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" id="heroScroll">
+    <div class="hero-scroll-text">Scroll</div>
+    <div class="hero-scroll-line"></div>
+  </div>
+
+  <div class="hero-controls" id="heroControls">
+    <button class="hc-btn" id="btnPlay" aria-label="Play / Pause">
+      <svg class="i1" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <svg class="i2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="hc-btn" id="btnMute" aria-label="Mute / Unmute">
+      <svg class="i1" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
+      <svg class="i2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+    </button>
+    <button class="hc-btn" id="btnFull" aria-label="Fullscreen">
+      <svg class="i1" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+      <svg class="i2" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     OVERVIEW STATS
+     ═══════════════════════════════════════════════════ -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="ov-item reveal">
+      <div class="ov-val"><span class="counter" data-target="12.1" data-decimals="1">0</span><span class="unit">KM</span></div>
+      <div class="ov-label" data-ru="Дистанция" data-en="Distance">Дистанция</div>
+    </div>
+    <div class="ov-item reveal" style="transition-delay:0.1s">
+      <div class="ov-val"><span class="counter" data-target="1279">0</span><span class="unit">M ↑</span></div>
+      <div class="ov-label" data-ru="Набор высоты" data-en="Elevation Gain">Набор высоты</div>
+    </div>
+    <div class="ov-item reveal" style="transition-delay:0.2s">
+      <div class="ov-val"><span class="counter" data-target="6">0</span><span class="unit">H</span></div>
+      <div class="ov-label" data-ru="На маршруте" data-en="On Trail">На маршруте</div>
+    </div>
+    <div class="ov-item reveal" style="transition-delay:0.3s">
+      <div class="ov-val"><span class="counter" data-target="1212">0</span><span class="unit">M</span></div>
+      <div class="ov-label" data-ru="Высшая точка" data-en="Highest Point">Высшая точка</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     LOGISTICS — MEETING & TRANSPORT
+     ═══════════════════════════════════════════════════ -->
+<section class="logistics" id="logistics">
+  <div class="logistics-inner">
+    <div class="logistics-header reveal">
+      <div class="logistics-tag" data-ru="· Сбор · Логистика ·" data-en="· Meeting · Logistics ·">· Сбор · Логистика ·</div>
+      <div class="logistics-title" data-ru="Как <em>добраться</em>" data-en="How to <em>get there</em>">Как <em>добраться</em></div>
+    </div>
+
+    <div class="log-steps">
+      <div class="log-step reveal">
+        <div class="log-step-dot accent">01</div>
+        <div class="log-step-info">
+          <div class="log-step-title" data-ru="Встреча · Станция Синдзюку" data-en="Meeting · Shinjuku Station">Встреча · Станция Синдзюку</div>
+          <div class="log-step-desc" data-ru="Собираемся у входа в Odakyu (западный выход станции Shinjuku). Садимся на обычный экспресс Odakyu (急行) до Hakone-Yumoto. Отправление ~07:15. Время в пути — ~95 минут." data-en="Meet at the Odakyu entrance (west exit of Shinjuku Station). Take the regular Odakyu express (急行) to Hakone-Yumoto. Departure ~07:15. Travel time — ~95 minutes.">Собираемся у входа в Odakyu (западный выход станции Shinjuku). Садимся на обычный экспресс Odakyu (急行) до Hakone-Yumoto. Отправление ~07:15. Время в пути — ~95 минут.</div>
+        </div>
+        <div class="log-step-price">~1,220 ¥</div>
+      </div>
+
+      <div class="log-step reveal" style="transition-delay:0.1s">
+        <div class="log-step-dot">02</div>
+        <div class="log-step-info">
+          <div class="log-step-title">Hakone-Yumoto <span class="jp">箱根湯本</span></div>
+          <div class="log-step-desc" data-ru="Прибытие ~08:50. Выходим на станции, идём к автобусной остановке (3 番のりば). Садимся на автобус Hakone Tozan Bus линия T (桃源台行)." data-en="Arrival ~08:50. Exit the station, head to the bus stop (platform 3). Board the Hakone Tozan Bus line T (bound for Togendai).">Прибытие ~08:50. Выходим на станции, идём к автобусной остановке (3 番のりば). Садимся на автобус Hakone Tozan Bus линия T (桃源台行).</div>
+        </div>
+        <div class="log-step-price"></div>
+      </div>
+
+      <div class="log-step reveal" style="transition-delay:0.2s">
+        <div class="log-step-dot">03</div>
+        <div class="log-step-info">
+          <div class="log-step-title" data-ru="Автобус до Миягино" data-en="Bus to Miyagino">Автобус до Миягино <span class="jp">宮城野案内所前</span></div>
+          <div class="log-step-desc" data-ru="Едем ~16 минут. Выходим на остановке 宮城野案内所前 (Miyagino Annaisho-mae). Отсюда через жилые кварталы уходит тропа вверх." data-en="Ride ~16 minutes. Get off at 宮城野案内所前 (Miyagino Annaisho-mae). From here the trail leads uphill through residential streets.">Едем ~16 минут. Выходим на остановке 宮城野案内所前 (Miyagino Annaisho-mae). Отсюда через жилые кварталы уходит тропа вверх.</div>
+        </div>
+        <div class="log-step-price">~670 ¥</div>
+      </div>
+
+      <div class="log-step reveal" style="transition-delay:0.3s">
+        <div class="log-step-dot accent">▶</div>
+        <div class="log-step-info">
+          <div class="log-step-title" data-ru="Старт маршрута · ~09:15" data-en="Trail start · ~09:15">Старт маршрута · ~09:15</div>
+          <div class="log-step-desc" data-ru="Входим на тропу 明神ヶ岳近道 и начинаем подъём по внешнему кольцу кальдеры." data-en="Enter the 明神ヶ岳近道 trail and begin the climb along the caldera's outer ring.">Входим на тропу 明神ヶ岳近道 и начинаем подъём по внешнему кольцу кальдеры.</div>
+        </div>
+        <div class="log-step-price"></div>
+      </div>
+    </div>
+
+    <div class="log-note reveal" style="transition-delay:0.35s">
+      <strong data-ru="Обратно:" data-en="Return:">Обратно:</strong>
+      <span data-ru="После маршрута — автобус от 金時神社入口 до Hakone-Yumoto (~950¥, ~37 мин). Оттуда бесплатный шаттл до Tenzan Onsen. После онсена — шаттл обратно на станцию, и обычный экспресс Odakyu домой в Shinjuku." data-en="After the hike — bus from 金時神社入口 to Hakone-Yumoto (~950¥, ~37 min). Free shuttle to Tenzan Onsen. After bathing — shuttle back to station, regular Odakyu express home to Shinjuku.">После маршрута — автобус от 金時神社入口 до Hakone-Yumoto (~950¥, ~37 мин). Оттуда бесплатный шаттл до Tenzan Onsen. После онсена — шаттл обратно на станцию, и обычный экспресс Odakyu домой в Shinjuku.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     THE TRAIL
+     ═══════════════════════════════════════════════════ -->
+<section class="trail" id="trail">
+  <div class="trail-header reveal">
+    <div class="trail-header-tag"
+         data-ru="· Маршрут · Мёдзингатакэ → Кинтокияма"
+         data-en="· Route · Myōjingatake → Kintokiyama">· Маршрут · Мёдзингатакэ → Кинтокияма</div>
+    <h2 data-ru="Тропа по краю <em>кальдеры</em>"
+        data-en="Trail along the <em>caldera</em> rim">Тропа по краю <em>кальдеры</em></h2>
+  </div>
+
+  <!-- ── CARD 01: START ───────────────────────────── -->
+  <div class="trail-card">
+    <div class="trail-card-inner">
+      <div class="tc-media reveal-left" id="img-start">
+        <div class="tc-media-fallback" data-label="img-start">IMG — START</div>
+        <img src="img-start.jpeg" alt="Miyagino start" loading="lazy"
+             onerror="this.style.display='none'">
+        <div class="tc-badges">
+          <div class="tc-badge accent">09:00</div>
+          <div class="tc-badge">200 M</div>
+        </div>
+      </div>
+      <div class="tc-info reveal-right">
+        <div class="tc-num">Point · 01 · Start</div>
+        <div class="tc-jp">宮城野案内所前</div>
+        <div class="tc-name">Hakone-Yumoto / Miyagino</div>
+        <p class="tc-desc"
+           data-ru="Хаконе-Юмото — ворота в вулканический мир. Посёлок стоит в узком ущелье реки Хаяка, зажатый между стенами внешнего кольца кальдеры. Тысячу лет назад именно отсюда начинался самый страшный перевал Токайдо — путники писали завещания перед тем, как войти в горы. Сегодня мы входим туда же. Автобус высаживает нас в Миягино — маленьком районе у подножия, откуда через жилые кварталы уходит тропа вверх."
+           data-en="Hakone-Yumoto is the gateway to the volcanic world. The village sits in a narrow gorge of the Hayakawa River, squeezed between the walls of the caldera's outer ring. A thousand years ago, this was the most feared pass on the Tōkaidō — travelers wrote their wills before entering the mountains. Today we enter the same way.">Хаконе-Юмото — ворота в вулканический мир. Посёлок стоит в узком ущелье реки Хаяка, зажатый между стенами внешнего кольца кальдеры. Тысячу лет назад именно отсюда начинался самый страшный перевал Токайдо — путники писали завещания перед тем, как войти в горы. Сегодня мы входим туда же. Автобус высаживает нас в Миягино — маленьком районе у подножия, откуда через жилые кварталы уходит тропа вверх.</p>
+        <div class="tc-meta">
+          <div class="tc-meta-item" data-ru="Высота" data-en="Elevation"><span data-ru="Высота" data-en="Elevation">Высота</span><strong>200 M</strong></div>
+          <div class="tc-meta-item"><span data-ru="Время" data-en="Time">Время</span><strong>~09:00</strong></div>
+          <div class="tc-meta-item"><span data-ru="Тип" data-en="Type">Тип</span><strong data-ru="Автобус → тропа" data-en="Bus → trail">Автобус → тропа</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WAYPOINTS 01 → 02 ─────────────────────── -->
+  <div class="trail-segment">
+    <div class="trail-wp reveal">
+      <div class="trail-wp-name">明神ヶ岳近道</div>
+      <div class="trail-wp-detail" data-ru="Вход на тропу · 10 мин от остановки" data-en="Trail entrance · 10 min from bus stop">Вход на тропу · 10 мин от остановки</div>
+    </div>
+    <div class="trail-wp reveal" style="transition-delay:0.15s">
+      <div class="trail-wp-name" data-ru="Слияние с тропой с Мёдзин-дакэ" data-en="Merge with Myōjin-dake trail">Слияние с тропой с Мёдзин-дакэ</div>
+      <div class="trail-wp-detail" data-ru="1 час от входа" data-en="1 hour from entrance">1 час от входа</div>
+    </div>
+    <div class="trail-wp reveal" style="transition-delay:0.3s">
+      <div class="trail-wp-name" data-ru="Гребень внешнего кольца" data-en="Outer ring ridgeline">Гребень внешнего кольца</div>
+      <div class="trail-wp-detail" data-ru="Лес расступается" data-en="Forest opens up">Лес расступается</div>
+    </div>
+  </div>
+
+  <!-- ── CARD 02: MYOJINGATAKE ────────────────── -->
+  <div class="trail-card">
+    <div class="trail-card-inner">
+      <div class="tc-media reveal-left" id="img-myojin">
+        <div class="tc-media-fallback" data-label="img-myojin">IMG — MYŌJINGATAKE</div>
+        <img src="img-myojin.jpeg" alt="Myojingatake" loading="lazy"
+             onerror="this.style.display='none'">
+        <div class="tc-badges">
+          <div class="tc-badge accent">10:30</div>
+          <div class="tc-badge">1169 M</div>
+        </div>
+      </div>
+      <div class="tc-info reveal-right">
+        <div class="tc-num">Point · 02 · First Summit</div>
+        <div class="tc-jp">明神ヶ岳</div>
+        <div class="tc-name">Myōjingatake · 1169m</div>
+        <p class="tc-desc"
+           data-ru="Название означает «вершина бога-明神». Когда-то пересечь внешнее кольцо Хаконе было настолько опасно, что путники воздвигли на этой вершине святилище Мёдзин — чтобы бог хранил их в дороге. Гора имеет форму трапеции — нетипичную для вулканических конусов. Почти вся покрыта хаконским бамбуком. На вершине открывается панорама: прямо перед тобой дымящаяся Ōвакудани, справа — Кинтокияма куда ты идёшь, а за ней, если повезёт с погодой, Фудзи в снежной шапке."
+           data-en="The name means 'Peak of the Myōjin God.' Crossing the outer ring of Hakone was once so dangerous that travelers erected a Myōjin shrine on this summit — so the god would protect them on the road. The mountain has an unusual trapezoidal shape, covered almost entirely in Hakone bamboo. From the summit: Ōwakudani steaming ahead, Kintokiyama to the right, and if the weather allows — snow-capped Fuji beyond.">Название означает «вершина бога-明神». Когда-то пересечь внешнее кольцо Хаконе было настолько опасно, что путники воздвигли на этой вершине святилище Мёдзин — чтобы бог хранил их в дороге. Гора имеет форму трапеции — нетипичную для вулканических конусов. Почти вся покрыта хаконским бамбуком. На вершине открывается панорама: прямо перед тобой дымящаяся Ōвакудани, справа — Кинтокияма куда ты идёшь, а за ней, если повезёт с погодой, Фудзи в снежной шапке.</p>
+        <div class="tc-meta">
+          <div class="tc-meta-item"><span data-ru="Высота" data-en="Elevation">Высота</span><strong>1,169 M</strong></div>
+          <div class="tc-meta-item"><span data-ru="Набор" data-en="Gain">Набор</span><strong>+970 M</strong></div>
+          <div class="tc-meta-item"><span data-ru="Вид" data-en="View">Вид</span><strong data-ru="Фудзи · Овакудани" data-en="Fuji · Ōwakudani">Фудзи · Овакудани</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WAYPOINTS 02 → 03 ─────────────────────── -->
+  <div class="trail-segment">
+    <div class="trail-wp reveal">
+      <div class="trail-wp-name">火打石岳 · Hiuchishi-dake</div>
+      <div class="trail-wp-detail" data-ru="Промежуточная вершина · ~40 мин" data-en="Intermediate peak · ~40 min">Промежуточная вершина · ~40 мин</div>
+    </div>
+    <div class="trail-wp reveal" style="transition-delay:0.15s">
+      <div class="trail-wp-name">矢倉沢峠 · Yaturasawa-tōge</div>
+      <div class="trail-wp-detail" data-ru="Перевал · ~1:15 от Мёдзин" data-en="Mountain pass · ~1:15 from Myōjin">Перевал · ~1:15 от Мёдзин</div>
+    </div>
+    <div class="trail-wp reveal" style="transition-delay:0.3s">
+      <div class="trail-wp-name" data-ru="Бамбуковый гребень" data-en="Bamboo ridge">Бамбуковый гребень</div>
+      <div class="trail-wp-detail" data-ru="Открытый вид на Фудзи весь путь" data-en="Open Fuji views the entire way">Открытый вид на Фудзи весь путь</div>
+    </div>
+  </div>
+
+  <!-- ── CARD 03: KINTOKIYAMA ─────────────────── -->
+  <div class="trail-card">
+    <div class="trail-card-inner">
+      <div class="tc-media reveal-left" id="img-kintoki">
+        <div class="tc-media-fallback" data-label="img-kintoki">IMG — KINTOKIYAMA</div>
+        <img src="img-kintoki.jpeg" alt="Kintokiyama" loading="lazy"
+             onerror="this.style.display='none'">
+        <div class="tc-badges">
+          <div class="tc-badge accent">13:10</div>
+          <div class="tc-badge" style="color:var(--gold);border-color:var(--gold-deep)">1212 M · SUMMIT</div>
+        </div>
+      </div>
+      <div class="tc-info reveal-right">
+        <div class="tc-num">Point · 03 · Main Summit</div>
+        <div class="tc-jp">金時山</div>
+        <div class="tc-name">Kintokiyama · 1212m</div>
+        <p class="tc-desc"
+           data-ru="Самая высокая точка внешнего кольца кальдеры Хаконе. Вершина острая — здесь поверх старого кольца вылез боковой вулканический конус из андезита. Подъём со стороны перевала крутой, с верёвками и скальными участками. На вершине — два чайных домика. В «Кинтоки-тяя» (金時茶屋) подают фирменный намэко-дзиру — суп с грибами намэко, большая пиала за 500 иен. Вид на Фудзи — прямо в лицо, никаких препятствий. Но главное здесь — это легенда."
+           data-en="The highest point of Hakone's outer caldera ring. The summit is sharp — a lateral volcanic andesite cone that pushed through the ancient ring. The climb from the pass is steep, with ropes and rocky sections. Two teahouses at the top. At 'Kintoki-chaya' they serve signature nameko-jiru — mushroom soup for 500 yen. The view of Fuji is unobstructed. But the main thing here is the legend.">Самая высокая точка внешнего кольца кальдеры Хаконе. Вершина острая — здесь поверх старого кольца вылез боковой вулканический конус из андезита. Подъём со стороны перевала крутой, с верёвками и скальными участками. На вершине — два чайных домика. В «Кинтоки-тяя» (金時茶屋) подают фирменный намэко-дзиру — суп с грибами намэко, большая пиала за 500 иен. Вид на Фудзи — прямо в лицо, никаких препятствий. Но главное здесь — это легенда.</p>
+        <div class="tc-meta">
+          <div class="tc-meta-item"><span data-ru="Высота" data-en="Elevation">Высота</span><strong>1,212 M</strong></div>
+          <div class="tc-meta-item"><span data-ru="Набор" data-en="Gain">Набор</span><strong>+300 M</strong></div>
+          <div class="tc-meta-item"><span data-ru="Чай" data-en="Tea">Чай</span><strong data-ru="Намэко-дзиру · 500¥" data-en="Nameko-jiru · 500¥">Намэко-дзиру · 500¥</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     KINTARO LEGEND
+     ═══════════════════════════════════════════════════ -->
+<section class="legend" id="legend">
+  <div class="legend-watermark">金太郎</div>
+  <div class="legend-inner">
+    <div class="legend-tag">· 伝説 · Legend</div>
+    <div class="legend-title reveal"
+         data-ru="Легенда о Кинтаро"
+         data-en="The Legend of Kintarō"
+         style="font-family:var(--f-display);letter-spacing:0.04em;">Легенда о Кинтаро</div>
+    <div class="legend-subtitle reveal" style="transition-delay:0.1s"
+         data-ru="Золотой мальчик · 金太郎"
+         data-en="The Golden Boy · 金太郎">Золотой мальчик · <span style="font-family:var(--f-jp)">金太郎</span></div>
+    <div class="legend-divider"></div>
+    <div class="legend-text">
+      <p class="reveal" style="transition-delay:0.15s"
+         data-ru="Кинтаро (金太郎 — «Золотой мальчик») — один из самых известных героев японского фольклора. По легенде, он родился на этой горе от горной ведьмы Яма-убы. Отца у него не было. Мать воспитала его в лесу, среди диких зверей — и мальчик вырос невероятной силы: в детстве он боролся с медведями, поднимал деревья с корнями и дружил с волками, зайцами и карпами."
+         data-en="Kintarō (金太郎 — 'Golden Boy') is one of the most famous heroes in Japanese folklore. According to legend, he was born on this very mountain to Yama-uba, a mountain witch. He had no father. His mother raised him in the forest among wild animals — and the boy grew to incredible strength: as a child he wrestled bears, uprooted trees, and befriended wolves, rabbits, and carp.">Кинтаро (金太郎 — «Золотой мальчик») — один из самых известных героев японского фольклора. По легенде, он родился на этой горе от горной ведьмы Яма-убы. Отца у него не было. Мать воспитала его в лесу, среди диких зверей — и мальчик вырос невероятной силы: в детстве он боролся с медведями, поднимал деревья с корнями и дружил с волками, зайцами и карпами.</p>
+      <p class="reveal" style="transition-delay:0.2s"
+         data-ru="Когда он вырос, его заметил полководец Минамото-но Ёримицу — один из величайших самураев эпохи Хэйан. Он взял Кинтаро к себе на службу, дал ему имя Саката Кинтоки (坂田金時) и сделал одним из своих четырёх знаменитых вассалов — «Четырёх королей демонов» (四天王). Вместе они убили легендарного демона Сютэн-Дōдзи."
+         data-en="When he grew up, he was noticed by the commander Minamoto no Yorimitsu — one of the greatest samurai of the Heian era. He took Kintarō into his service, gave him the name Sakata Kintoki (坂田金時), and made him one of his four famous vassals — the 'Four Heavenly Kings' (四天王). Together they slew the legendary demon Shuten-dōji.">Когда он вырос, его заметил полководец Минамото-но Ёримицу — один из величайших самураев эпохи Хэйан. Он взял Кинтаро к себе на службу, дал ему имя Саката Кинтоки (坂田金時) и сделал одним из своих четырёх знаменитых вассалов — «Четырёх королей демонов» (四天王). Вместе они убили легендарного демона Сютэн-Дōдзи.</p>
+      <p class="reveal" style="transition-delay:0.25s"
+         data-ru="На вершине горы стоит статуя Кинтаро с топором. У подножия — огромный камень «Кинтоки-ядори-иси» (金時宿り石), где по легенде он жил с матерью. Вся эта гора — его дом."
+         data-en="At the mountain's summit stands a statue of Kintarō with an axe. At the base — a massive boulder 'Kintoki-yadori-ishi' (金時宿り石), where according to legend he lived with his mother. This entire mountain is his home.">На вершине горы стоит статуя Кинтаро с топором. У подножия — огромный камень «Кинтоки-ядори-иси» (金時宿り石), где по легенде он жил с матерью. Вся эта гора — его дом.</p>
+    </div>
+    <div class="legend-image" id="img-legend">
+      <div class="legend-image-fallback" data-label="img-legend">IMG — KINTARO</div>
+      <img src="img-legend.jpeg" alt="Kintaro" loading="lazy"
+           onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CARD 05: SHRINE
+     ═══════════════════════════════════════════════════ -->
+<section class="trail" style="padding-top:0">
+  <div class="trail-card">
+    <div class="trail-card-inner">
+      <div class="tc-media reveal-left" id="img-shrine">
+        <div class="tc-media-fallback" data-label="img-shrine">IMG — SHRINE</div>
+        <img src="img-shrine.jpeg" alt="Kintoki Jinja" loading="lazy"
+             onerror="this.style.display='none'">
+        <div class="tc-badges">
+          <div class="tc-badge accent">14:30</div>
+          <div class="tc-badge">840 M</div>
+        </div>
+      </div>
+      <div class="tc-info reveal-right">
+        <div class="tc-num">Point · 05 · Shrine</div>
+        <div class="tc-jp">公時神社</div>
+        <div class="tc-name">Kintoki Jinja</div>
+        <p class="tc-desc"
+           data-ru="У подножия горы, в лесу среди криптомерий стоит святилище, посвящённое Саката Кинтоки — тому самому Кинтаро. Деревянные ворота-тории, каменные фонари, запах древесного дыма. Место тихое и прохладное — здесь хочется остановиться и побыть. Рядом — тот самый гигантский камень, где Кинтаро жил в детстве. От святилища до автобусной остановки 金時神社入口 — 10 минут."
+           data-en="At the foot of the mountain, in a forest of cryptomeria, stands a shrine dedicated to Sakata Kintoki — the very same Kintarō. Wooden torii gates, stone lanterns, the smell of wood smoke. A quiet, cool place where you want to stop and linger. Nearby — the same giant boulder where Kintarō lived as a child. From the shrine to the bus stop 金時神社入口 — 10 minutes.">У подножия горы, в лесу среди криптомерий стоит святилище, посвящённое Саката Кинтоки — тому самому Кинтаро. Деревянные ворота-тории, каменные фонари, запах древесного дыма. Место тихое и прохладное — здесь хочется остановиться и побыть. Рядом — тот самый гигантский камень, где Кинтаро жил в детстве. От святилища до автобусной остановки 金時神社入口 — 10 минут.</p>
+        <div class="tc-meta">
+          <div class="tc-meta-item"><span data-ru="Высота" data-en="Elevation">Высота</span><strong>~840 M</strong></div>
+          <div class="tc-meta-item"><span data-ru="До автобуса" data-en="To bus">До автобуса</span><strong>10 min</strong></div>
+          <div class="tc-meta-item"><span data-ru="Атмосфера" data-en="Atmosphere">Атмосфера</span><strong data-ru="Тишина · камень · дым" data-en="Silence · stone · smoke">Тишина · камень · дым</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ONSEN FINALE
+     ═══════════════════════════════════════════════════ -->
+<section class="onsen" id="onsen">
+  <div class="onsen-inner">
+    <div class="onsen-header">
+      <div class="onsen-tag reveal">· 06 · Финал · 湯治</div>
+      <div class="onsen-title reveal" style="transition-delay:0.1s">天山湯治郷</div>
+      <div class="onsen-subtitle reveal" style="transition-delay:0.15s"
+           data-ru="Tenzan Tōjikyō · Исцеление водой"
+           data-en="Tenzan Tōjikyō · Healing by water">Tenzan Tōjikyō · Исцеление водой</div>
+    </div>
+
+    <div class="onsen-scene">
+      <div class="onsen-media reveal-left" id="img-onsen">
+        <div class="onsen-media-fallback" data-label="img-onsen">IMG — ONSEN</div>
+        <img src="img-onsen.jpeg" alt="Tenzan Tojikyō" loading="lazy"
+             onerror="this.style.display='none'">
+        <canvas class="onsen-steam-canvas" id="steamCanvas"></canvas>
+        <div class="onsen-seal"><span>湯</span></div>
+      </div>
+      <div class="onsen-info reveal-right">
+        <div class="onsen-jp">天山湯治郷</div>
+        <div class="onsen-name">Tenzan Tōjikyō</div>
+        <p class="onsen-desc"
+           data-ru="Тенцан — не просто баня. Это место задумано как «湯治» (тōдзи) — лечебное купание, традиция которой в Японии больше тысячи лет. Несколько открытых купален прямо в лесу над рекой, каждая с разной температурой. Вода — настоящая онсен-вода из источников Хаконе, слабощелочная, слегка скользкая на ощупь. Архитектура в стиле сельской Японии — дерево, камень, бамбук. Есть сауна-дом, крытые купальни, зоны отдыха с татами, ресторан. Меню — соба, набэ, рис. Татуировки допускаются при разумном поведении."
+           data-en="Tenzan is not just a bathhouse. It was conceived as 'tōji' (湯治) — therapeutic bathing, a tradition over a thousand years old in Japan. Several open-air pools right in the forest above the river, each at a different temperature. The water is real onsen water from Hakone's springs — mildly alkaline, slightly slippery to the touch. Architecture in rural Japanese style — wood, stone, bamboo. There's a sauna house, indoor baths, tatami rest areas, and a restaurant. Menu: soba, nabe, rice. Tattoos are accepted with reasonable behavior.">Тенцан — не просто баня. Это место задумано как «湯治» (тōдзи) — лечебное купание, традиция которой в Японии больше тысячи лет. Несколько открытых купален прямо в лесу над рекой, каждая с разной температурой. Вода — настоящая онсен-вода из источников Хаконе, слабощелочная, слегка скользкая на ощупь. Архитектура в стиле сельской Японии — дерево, камень, бамбук. Есть сауна-дом, крытые купальни, зоны отдыха с татами, ресторан. Меню — соба, набэ, рис. Татуировки допускаются при разумном поведении.</p>
+        <div class="onsen-meta">
+          <div class="onsen-meta-item"><span data-ru="Время" data-en="Time">Время</span><strong>15:30 — 19:30</strong></div>
+          <div class="onsen-meta-item"><span data-ru="Тип воды" data-en="Water type">Тип воды</span><strong data-ru="Слабощелочная" data-en="Mild alkaline">Слабощелочная</strong></div>
+          <div class="onsen-meta-item"><span data-ru="Шаттл" data-en="Shuttle">Шаттл</span><strong data-ru="От станции" data-en="From station">От станции</strong></div>
+          <div class="onsen-meta-item"><span data-ru="Назад" data-en="Return">Назад</span><strong>Odakyu 急行</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     TECHNICAL DATA
+     ═══════════════════════════════════════════════════ -->
+<section class="tech" id="tech">
+  <div class="tech-inner">
+    <div class="tech-header reveal">
+      <div class="tech-tag" data-ru="· Технические данные ·" data-en="· Technical Data ·">· Технические данные ·</div>
+      <div class="tech-title" data-ru="Параметры маршрута" data-en="Route Parameters">Параметры маршрута</div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-cell reveal">
+        <div class="tech-cell-label" data-ru="Маршрут" data-en="Route">Маршрут</div>
+        <div class="tech-cell-val"><span class="jp">明神ヶ岳</span> → <span class="jp">金時山</span></div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.05s">
+        <div class="tech-cell-label" data-ru="Дистанция" data-en="Distance">Дистанция</div>
+        <div class="tech-cell-val">12.1 km</div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.1s">
+        <div class="tech-cell-label" data-ru="Набор высоты" data-en="Elevation gain">Набор высоты</div>
+        <div class="tech-cell-val">1,279 m</div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.15s">
+        <div class="tech-cell-label" data-ru="Сброс высоты" data-en="Elevation loss">Сброс высоты</div>
+        <div class="tech-cell-val">1,038 m</div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.2s">
+        <div class="tech-cell-label" data-ru="Время" data-en="Time">Время</div>
+        <div class="tech-cell-val">6 — 6.5 h</div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.25s">
+        <div class="tech-cell-label" data-ru="Уровень" data-en="Level">Уровень</div>
+        <div class="tech-cell-val" data-ru="Средний+" data-en="Intermediate+">Средний+</div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.3s">
+        <div class="tech-cell-label" data-ru="Сезон" data-en="Season">Сезон</div>
+        <div class="tech-cell-val" data-ru="Апрель — Ноябрь" data-en="April — November">Апрель — Ноябрь</div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.35s">
+        <div class="tech-cell-label" data-ru="Старт" data-en="Start">Старт</div>
+        <div class="tech-cell-val"><span class="jp">宮城野案内所前</span></div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.4s">
+        <div class="tech-cell-label" data-ru="Финиш" data-en="Finish">Финиш</div>
+        <div class="tech-cell-val"><span class="jp">金時神社入口</span></div>
+      </div>
+      <div class="tech-cell reveal" style="transition-delay:0.45s">
+        <div class="tech-cell-label">Onsen</div>
+        <div class="tech-cell-val"><span class="jp">天山湯治郷</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     GEAR — WHAT TO BRING
+     ═══════════════════════════════════════════════════ -->
+<section class="gear" id="gear">
+  <div class="gear-inner">
+    <div class="gear-header reveal">
+      <div class="gear-tag" data-ru="· Снаряжение ·" data-en="· Gear ·">· Снаряжение ·</div>
+      <div class="gear-title" data-ru="Что взять с собой" data-en="What to Bring">Что взять с собой</div>
+    </div>
+    <div class="gear-grid">
+      <div class="gear-item reveal">
+        <div class="gear-item-label" data-ru="Обязательно" data-en="Required">Обязательно</div>
+        <div class="gear-item-name" data-ru="Обувь" data-en="Footwear">Обувь</div>
+        <div class="gear-item-desc" data-ru="Трекинговая обувь или спортивные кроссовки. Обувь, которую <em>не жалко</em> — будет грязь, камни, корни." data-en="Hiking boots or sports sneakers. Shoes you <em>don't mind getting dirty</em> — there'll be mud, rocks, roots.">Трекинговая обувь или спортивные кроссовки. Обувь, которую <em>не жалко</em> — будет грязь, камни, корни.</div>
+      </div>
+      <div class="gear-item reveal" style="transition-delay:0.05s">
+        <div class="gear-item-label" data-ru="Обязательно" data-en="Required">Обязательно</div>
+        <div class="gear-item-name" data-ru="Спортивная одежда" data-en="Sportswear">Спортивная одежда</div>
+        <div class="gear-item-desc" data-ru="На улице уже тепло. Лёгкая спортивная одежда, в которой удобно двигаться. Без джинсов и кожи." data-en="It's already warm outside. Light sportswear that's comfortable to move in. No jeans or leather.">На улице уже тепло. Лёгкая спортивная одежда, в которой удобно двигаться. Без джинсов и кожи.</div>
+      </div>
+      <div class="gear-item reveal" style="transition-delay:0.1s">
+        <div class="gear-item-label" data-ru="Обязательно" data-en="Required">Обязательно</div>
+        <div class="gear-item-name" data-ru="Вода · 1.5–2 литра" data-en="Water · 1.5–2 liters">Вода · 1.5–2 литра</div>
+        <div class="gear-item-desc" data-ru="<em>Каждый</em> берёт воду. Не жмотьтесь. Полтора-два литра на человека — это минимум. На маршруте воды нет." data-en="<em>Everyone</em> brings water. Don't skimp. 1.5–2 liters per person is the minimum. No water sources on the trail."><em>Каждый</em> берёт воду. Не жмотьтесь. Полтора-два литра на человека — это минимум. На маршруте воды нет.</div>
+      </div>
+      <div class="gear-item reveal" style="transition-delay:0.15s">
+        <div class="gear-item-label" data-ru="Обязательно" data-en="Required">Обязательно</div>
+        <div class="gear-item-name" data-ru="Еда · Углеводы" data-en="Food · Carbs">Еда · Углеводы</div>
+        <div class="gear-item-desc" data-ru="Бананы — идеально. Если не нравятся бананы, возьмите любые другие источники углеводов. Мюсли, энергетические батончики, онигири." data-en="Bananas are ideal. If you don't like bananas, take any other carb source. Granola bars, energy bars, onigiri.">Бананы — идеально. Если не нравятся бананы, возьмите любые другие источники углеводов. Мюсли, энергетические батончики, онигири.</div>
+      </div>
+      <div class="gear-item reveal" style="transition-delay:0.2s">
+        <div class="gear-item-label" data-ru="Обязательно" data-en="Required">Обязательно</div>
+        <div class="gear-item-name">Powerbank</div>
+        <div class="gear-item-desc" data-ru="Телефон — это карта, связь и камера. Если разрядится на маршруте — будет неприятно." data-en="Your phone is your map, communication, and camera. If it dies on the trail — it won't be pleasant.">Телефон — это карта, связь и камера. Если разрядится на маршруте — будет неприятно.</div>
+      </div>
+      <div class="gear-item reveal" style="transition-delay:0.25s">
+        <div class="gear-item-label" data-ru="Обязательно" data-en="Required">Обязательно</div>
+        <div class="gear-item-name" data-ru="Рюкзак" data-en="Backpack">Рюкзак</div>
+        <div class="gear-item-desc" data-ru="Любой удобный рюкзак. У кого нету — можете взять сумку, но это <em>на ваш страх и риск</em>. Руки должны быть свободны." data-en="Any comfortable backpack. No backpack? You can bring a bag, but that's <em>at your own risk</em>. Hands must be free.">Любой удобный рюкзак. У кого нету — можете взять сумку, но это <em>на ваш страх и риск</em>. Руки должны быть свободны.</div>
+      </div>
+      <div class="gear-item reveal" style="transition-delay:0.3s">
+        <div class="gear-item-label" data-ru="По желанию" data-en="Optional">По желанию</div>
+        <div class="gear-item-name" data-ru="Средство от насекомых" data-en="Insect repellent">Средство от насекомых</div>
+        <div class="gear-item-desc" data-ru="Лес, влажность, лето — комары будут. Спрей или крем от комаров не помешает." data-en="Forest, humidity, summer — mosquitoes are guaranteed. Bug spray or cream won't hurt.">Лес, влажность, лето — комары будут. Спрей или крем от комаров не помешает.</div>
+      </div>
+      <div class="gear-item reveal" style="transition-delay:0.35s">
+        <div class="gear-item-label" data-ru="Не забудьте" data-en="Don't forget">Не забудьте</div>
+        <div class="gear-item-name" data-ru="Полотенце для онсена" data-en="Onsen towel">Полотенце для онсена</div>
+        <div class="gear-item-desc" data-ru="Маленькое полотенце для онсена. Можно купить на месте, но лучше взять своё." data-en="A small towel for the onsen. You can buy one there, but better to bring your own.">Маленькое полотенце для онсена. Можно купить на месте, но лучше взять своё.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     BUDGET
+     ═══════════════════════════════════════════════════ -->
+<section class="budget" id="budget">
+  <div class="budget-inner">
+    <div class="budget-header reveal">
+      <div class="budget-tag" data-ru="· Расходы ·" data-en="· Expenses ·">· Расходы ·</div>
+      <div class="budget-title" data-ru="Бюджет на человека" data-en="Budget per person">Бюджет на человека</div>
+    </div>
+
+    <div class="budget-group reveal">
+      <div class="budget-group-label" data-ru="Транспорт" data-en="Transport">Транспорт</div>
+      <div class="budget-row">
+        <span data-ru="Odakyu экспресс Shinjuku → Hakone-Yumoto" data-en="Odakyu express Shinjuku → Hakone-Yumoto">Odakyu экспресс Shinjuku → Hakone-Yumoto</span>
+        <span class="val">~1,220 ¥</span>
+      </div>
+      <div class="budget-row">
+        <span data-ru="Автобус Hakone-Yumoto → Miyagino" data-en="Bus Hakone-Yumoto → Miyagino">Автобус Hakone-Yumoto → Miyagino</span>
+        <span class="val">~670 ¥</span>
+      </div>
+      <div class="budget-row">
+        <span data-ru="Автобус 金時神社入口 → Hakone-Yumoto" data-en="Bus 金時神社入口 → Hakone-Yumoto">Автобус 金時神社入口 → Hakone-Yumoto</span>
+        <span class="val">~950 ¥</span>
+      </div>
+      <div class="budget-row">
+        <span data-ru="Шаттл до Tenzan Onsen" data-en="Shuttle to Tenzan Onsen">Шаттл до Tenzan Onsen</span>
+        <span class="val free" data-ru="Бесплатно" data-en="Free">Бесплатно</span>
+      </div>
+      <div class="budget-row">
+        <span data-ru="Odakyu экспресс Hakone-Yumoto → Shinjuku" data-en="Odakyu express Hakone-Yumoto → Shinjuku">Odakyu экспресс Hakone-Yumoto → Shinjuku</span>
+        <span class="val">~1,220 ¥</span>
+      </div>
+    </div>
+
+    <div class="budget-group reveal" style="transition-delay:0.1s">
+      <div class="budget-group-label">Onsen</div>
+      <div class="budget-row">
+        <span data-ru="Tenzan Tōjikyō · 天山湯治郷 · вход" data-en="Tenzan Tōjikyō · 天山湯治郷 · admission">Tenzan Tōjikyō · 天山湯治郷 · вход</span>
+        <span class="val">1,450 ¥</span>
+      </div>
+    </div>
+
+    <div class="budget-group reveal" style="transition-delay:0.2s">
+      <div class="budget-group-label" data-ru="Еда" data-en="Food">Еда</div>
+      <div class="budget-row">
+        <span data-ru="Еда на маршрут (из дома)" data-en="Trail food (from home)">Еда на маршрут (из дома)</span>
+        <span class="val">~500 ¥</span>
+      </div>
+      <div class="budget-row">
+        <span data-ru="Намэко-дзиру на вершине · 金時茶屋" data-en="Nameko-jiru at summit · 金時茶屋">Намэко-дзиру на вершине · 金時茶屋</span>
+        <span class="val">500 ¥</span>
+      </div>
+      <div class="budget-row">
+        <span data-ru="Ужин в онсене (соба, набэ)" data-en="Dinner at onsen (soba, nabe)">Ужин в онсене (соба, набэ)</span>
+        <span class="val opt" data-ru="~1,000–1,500 ¥" data-en="~1,000–1,500 ¥">~1,000–1,500 ¥</span>
+      </div>
+    </div>
+
+    <div class="budget-total reveal" style="transition-delay:0.3s">
+      <div class="budget-total-label" data-ru="Итого на человека" data-en="Total per person">Итого на человека</div>
+      <div class="budget-total-val">~7,000–8,000<span class="y">¥</span></div>
+    </div>
+
+    <div class="budget-note reveal" style="transition-delay:0.35s"
+         data-ru="Ужин в онсене — по желанию. Это самый бюджетный вариант на обычном экспрессе Odakyu."
+         data-en="Dinner at onsen is optional. This is the most budget-friendly option using regular Odakyu express.">
+      Ужин в онсене — по желанию. Это самый бюджетный вариант на обычном экспрессе Odakyu.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-brand">
+    Hakone Dark Water <span class="jp">箱根暗水</span> · 1212 M
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+<script>
+(function(){
+  'use strict';
+
+  const isMobile = window.matchMedia('(max-width: 900px)').matches;
+  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ─── INTRO ─────────────────────────────────────
+  const intro = document.getElementById('intro');
+  function hideIntro() {
+    if (!intro) return;
+    intro.classList.add('out');
+    document.body.classList.remove('no-scroll');
+    setTimeout(() => { intro.style.display = 'none'; }, 1300);
+  }
+  setTimeout(hideIntro, 2800);
+  setTimeout(() => {
+    if (intro && intro.style.display !== 'none') hideIntro();
+  }, 6000);
+
+  // ─── LENIS SMOOTH SCROLL ──────────────────────
+  let lenis = null;
+  if (!noMotion && typeof Lenis !== 'undefined') {
+    try {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        smoothTouch: false,
+      });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+      }
+    } catch(e) { console.warn('Lenis init failed:', e); }
+  } else if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  // ─── LANGUAGE ──────────────────────────────────
+  let lang = 'ru';
+  const langBtns = document.querySelectorAll('.nav-lang .l');
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-ru][data-en]').forEach(el => {
+      const v = el.dataset[l];
+      if (v == null) return;
+      if (/<[a-z]/i.test(v)) el.innerHTML = v;
+      else el.textContent = v;
+    });
+    langBtns.forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  }
+  langBtns.forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    setLang(b.dataset.lang);
+  }));
+
+  // ─── NAV ───────────────────────────────────────
+  const nav = document.getElementById('nav');
+  function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 80); }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  if (burger) {
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+    }));
+  }
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(el, { offset: -40, duration: 1.3 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // ─── SCROLL PROGRESS ──────────────────────────
+  const scrollProg = document.getElementById('scrollProgress');
+  function updateProgress() {
+    const h = document.documentElement;
+    const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    if (scrollProg) scrollProg.style.width = (p * 100) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  // ─── HERO ANIMATION ───────────────────────────
+  function animateHero() {
+    const words = document.querySelectorAll('.hero-title .word');
+    const tag = document.getElementById('heroTag');
+    const jp = document.getElementById('heroJp');
+    const stats = document.getElementById('heroStats');
+    const scroll = document.getElementById('heroScroll');
+    const controls = document.getElementById('heroControls');
+
+    if (typeof gsap === 'undefined') {
+      words.forEach(w => { w.style.opacity = 1; w.style.transform = 'none'; });
+      [tag, jp, stats, scroll, controls].forEach(el => { if (el) { el.style.opacity = 1; el.style.transform = 'none'; } });
+      return;
+    }
+
+    const tl = gsap.timeline({ delay: 2.9 });
+    words.forEach((w, i) => {
+      tl.to(w, {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+      }, i * 0.15);
+    });
+    tl.to(tag, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.8');
+    tl.to(jp, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6');
+    tl.to(stats, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5');
+    tl.to(scroll, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4');
+    if (controls) tl.to(controls, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.6');
+  }
+  animateHero();
+
+  // ─── VIDEO CONTROLS ───────────────────────────
+  const video = document.getElementById('heroVideo');
+  const heroMedia = document.getElementById('heroMedia');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnMute = document.getElementById('btnMute');
+
+  if (video) {
+    video.addEventListener('loadeddata', () => heroMedia?.classList.add('has-video'));
+    video.addEventListener('canplay', () => heroMedia?.classList.add('has-video'));
+    video.addEventListener('error', () => { video.style.display = 'none'; });
+
+    if (btnPlay) btnPlay.addEventListener('click', () => {
+      if (video.paused) { video.play(); btnPlay.classList.remove('on'); }
+      else { video.pause(); btnPlay.classList.add('on'); }
+    });
+    if (btnMute) btnMute.addEventListener('click', () => {
+      video.muted = !video.muted;
+      btnMute.classList.toggle('on', !video.muted);
+    });
+
+    const btnFull = document.getElementById('btnFull');
+    if (btnFull) btnFull.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+        btnFull.classList.remove('on');
+      } else {
+        (video.requestFullscreen || video.webkitRequestFullscreen || video.webkitEnterFullScreen).call(video);
+        btnFull.classList.add('on');
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      btnFull?.classList.toggle('on', !!document.fullscreenElement);
+    });
+  }
+
+  // ─── IMAGE LOAD DETECTION ─────────────────────
+  document.querySelectorAll('.tc-media img, .onsen-media img, .legend-image img').forEach(img => {
+    img.addEventListener('load', () => img.closest('.tc-media, .onsen-media, .legend-image')?.classList.add('has-img'));
+  });
+
+  // ─── SCROLL-TRIGGERED REVEALS ─────────────────
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .trail-wp').forEach(el => {
+    revealObs.observe(el);
+  });
+
+  // ─── COUNTER ANIMATION ────────────────────────
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0');
+    const dur = 1800;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const current = target * eased;
+      el.textContent = decimals > 0
+        ? current.toFixed(decimals)
+        : Math.floor(current).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
+
+  // ─── GSAP PARALLAX ON CARD IMAGES ─────────────
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !noMotion) {
+    document.querySelectorAll('.tc-media img, .onsen-media img').forEach(img => {
+      gsap.fromTo(img,
+        { yPercent: -8, scale: 1.08 },
+        {
+          yPercent: 8, scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: img.closest('.trail-card, .onsen-scene'),
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.2,
+          }
+        }
+      );
+    });
+  }
+
+  // ─── STEAM CANVAS (onsen section) ─────────────
+  (function steamEffect(){
+    if (noMotion && isMobile) return;
+    const canvas = document.getElementById('steamCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const particles = [];
+
+    function resize() {
+      const r = canvas.parentElement.getBoundingClientRect();
+      W = canvas.width = r.width * dpr;
+      H = canvas.height = r.height * dpr;
+      canvas.style.width = r.width + 'px';
+      canvas.style.height = r.height + 'px';
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function spawn() {
+      particles.push({
+        x: Math.random() * W,
+        y: H + 10,
+        r: (15 + Math.random() * 35) * dpr,
+        vy: -(0.2 + Math.random() * 0.4) * dpr,
+        vx: (Math.random() - 0.5) * 0.2 * dpr,
+        life: 0,
+        maxLife: 100 + Math.random() * 80,
+      });
+    }
+
+    let running = false;
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      if (running && Math.random() > 0.4) spawn();
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += 0.15 * dpr;
+        p.life++;
+        if (p.life > p.maxLife) { particles.splice(i, 1); continue; }
+        const a = Math.sin((p.life / p.maxLife) * Math.PI) * 0.12;
+        if (a > 0) {
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          g.addColorStop(0, `rgba(255, 248, 235, ${a})`);
+          g.addColorStop(1, 'rgba(255, 248, 235, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { running = e.isIntersecting; });
+    }, { threshold: 0 });
+    io.observe(canvas.closest('.onsen-media'));
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) running = false;
+    });
+  })();
+
+  // ─── GOLDEN PARTICLES ─────────────────────────
+  (function goldEffect(){
+    if (noMotion && isMobile) return;
+    const c = document.getElementById('goldCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    let W, H, dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const pts = [];
+    const maxPts = isMobile ? 35 : 70;
+
+    function resize() {
+      W = c.width = innerWidth * dpr;
+      H = c.height = innerHeight * dpr;
+      c.style.width = innerWidth + 'px';
+      c.style.height = innerHeight + 'px';
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function spawn() {
+      if (pts.length >= maxPts) return;
+      const type = Math.random();
+      if (type < 0.6) {
+        pts.push({
+          kind: 'dot',
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: (1 + Math.random() * 2.5) * dpr,
+          vy: -(0.15 + Math.random() * 0.35) * dpr,
+          vx: (Math.random() - 0.5) * 0.15 * dpr,
+          life: 0,
+          maxLife: 120 + Math.random() * 160,
+          glow: 0.25 + Math.random() * 0.35,
+        });
+      } else if (type < 0.85) {
+        const len = (20 + Math.random() * 50) * dpr;
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.8;
+        pts.push({
+          kind: 'line',
+          x: Math.random() * W,
+          y: Math.random() * H,
+          len: len,
+          angle: angle,
+          vy: -(0.1 + Math.random() * 0.25) * dpr,
+          vx: (Math.random() - 0.5) * 0.1 * dpr,
+          life: 0,
+          maxLife: 100 + Math.random() * 120,
+          glow: 0.15 + Math.random() * 0.2,
+        });
+      } else {
+        pts.push({
+          kind: 'ring',
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: (4 + Math.random() * 8) * dpr,
+          vy: -(0.08 + Math.random() * 0.2) * dpr,
+          vx: (Math.random() - 0.5) * 0.08 * dpr,
+          life: 0,
+          maxLife: 140 + Math.random() * 100,
+          glow: 0.12 + Math.random() * 0.18,
+        });
+      }
+    }
+
+    let active = true;
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      if (active && Math.random() > 0.65) spawn();
+      for (let i = pts.length - 1; i >= 0; i--) {
+        const p = pts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life++;
+        if (p.life > p.maxLife) { pts.splice(i, 1); continue; }
+        const fade = Math.sin((p.life / p.maxLife) * Math.PI);
+        const a = fade * p.glow;
+        if (a <= 0.01) continue;
+
+        if (p.kind === 'dot') {
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+          g.addColorStop(0, `rgba(200, 164, 108, ${a})`);
+          g.addColorStop(0.4, `rgba(200, 164, 108, ${a * 0.4})`);
+          g.addColorStop(1, 'rgba(200, 164, 108, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(255, 230, 180, ${a * 1.2})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === 'line') {
+          const ex = p.x + Math.cos(p.angle) * p.len;
+          const ey = p.y + Math.sin(p.angle) * p.len;
+          const grad = ctx.createLinearGradient(p.x, p.y, ex, ey);
+          grad.addColorStop(0, 'rgba(200, 164, 108, 0)');
+          grad.addColorStop(0.5, `rgba(200, 164, 108, ${a})`);
+          grad.addColorStop(1, 'rgba(200, 164, 108, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = `rgba(200, 164, 108, ${a * 0.7})`;
+          ctx.lineWidth = 0.8 * dpr;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r + p.life * 0.05 * dpr, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    document.addEventListener('visibilitychange', () => {
+      active = !document.hidden;
+    });
+  })();
+
+  // ─── SAFETY: force all reveals after 8s ───────
+  setTimeout(() => {
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .trail-wp').forEach(el => {
+      el.classList.add('is-in');
+    });
+    if (intro && intro.style.display !== 'none') hideIntro();
+  }, 8000);
+
+})();
+</script>
+
+</body>
+</html>
